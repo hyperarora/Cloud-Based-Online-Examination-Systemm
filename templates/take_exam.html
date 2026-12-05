@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ exam.title }}</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .question {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .timer {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>{{ exam.title }}</h1>
+
+    <p>Duration: {{ exam.duration }} minutes</p>
+
+    <p class="timer">
+        Time Remaining: <span id="timer" data-duration="{{ exam.duration }}">
+            Loading...
+        </span>
+    </p>
+
+    <form method="POST"
+          action="{{ url_for('submit_exam', exam_id=exam.id) }}">
+
+        {% for question in exam.questions %}
+
+            <div class="question">
+
+                <h3>
+                    Q{{ loop.index }}.
+                    {{ question.question_text }}
+                </h3>
+
+                {% for option in question.options %}
+
+                    <p>
+                        <label>
+                            <input
+                                type="radio"
+                                name="question_{{ question.id }}"
+                                value="{{ option.id }}"
+                            >
+                            {{ option.option_text }}
+                        </label>
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" id="submitBtn">
+            Submit Exam
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    const timerDisplay = document.getElementById("timer");
+    const examForm = document.querySelector("form");
+    const submitBtn = document.getElementById("submitBtn");
+
+    let duration = Number(timerDisplay.dataset.duration) * 60;
+
+    let timerInterval;
+
+    function updateTimer() {
+
+        let minutes = Math.floor(duration / 60);
+        let seconds = duration % 60;
+
+        timerDisplay.textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (duration <= 0) {
+
+            clearInterval(timerInterval);
+
+            submitBtn.disabled = true;
+
+            alert("Time is over! Your exam will be submitted.");
+
+            examForm.submit();
+
+            return;
+        }
+
+        duration--;
+    }
+
+    if (duration > 0) {
+        updateTimer();
+        timerInterval = setInterval(updateTimer, 1000);
+    } else {
+        timerDisplay.textContent = "00:00";
+        submitBtn.disabled = true;
+    }
+
+</script>
+
+</body>
+
+
+</html>

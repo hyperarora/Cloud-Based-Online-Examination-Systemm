@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Examination Results</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>My Examination Results</h1>
+
+    {% if history %}
+
+        {% for item in history %}
+
+            <div class="exam-card">
+
+                <h3>{{ item.exam.title }}</h3>
+
+                <p>
+                    Score: {{ item.result.score }} /
+                    {{ item.total_marks }}
+                </p>
+
+                <p>
+                    Percentage: {{ item.percentage }}%
+                </p>
+
+                <p>
+                    Grade: {{ item.grade }}
+                </p>
+
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not completed any examinations yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('student_dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</body>
+</html>

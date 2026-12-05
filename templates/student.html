@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Student Dashboard</h1>
+
+    <h2>Welcome, {{ user.name }}!</h2>
+
+    <p>Email: {{ user.email }}</p>
+
+    <h2>Available Examinations</h2>
+
+    {% if exams %}
+
+        {% for exam in exams %}
+
+            <div class="exam-card">
+
+                <h3>{{ exam.title }}</h3>
+
+                <p>Duration: {{ exam.duration }} minutes</p>
+
+                {% if exam.id in completed_exam_ids %}
+
+                    <p><strong>Completed</strong></p>
+
+                {% else %}
+
+                <a href="{{ url_for('start_exam', exam_id=exam.id) }}">
+                    Start Exam
+                </a>
+                {% endif %}
+                
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No examinations available yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('student_results')}}">
+        View Results
+    </a>
+
+    <br><br>
+    
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+</body>
+</html>

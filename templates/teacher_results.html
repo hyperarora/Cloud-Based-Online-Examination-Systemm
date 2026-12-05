@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Performance Analytics</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        h1, h2 {
+            color: #2563eb;
+        }
+
+        .analytics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: #eff6ff;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .card h3 {
+            font-size: 16px;
+        }
+
+        .card p {
+            font-size: 25px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Teacher Performance Analytics</h1>
+
+    <h2>Overall Statistics</h2>
+
+    <div class="analytics">
+
+        <div class="card">
+            <h3>Total Submissions</h3>
+            <p>{{ total_submissions }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Average Percentage</h3>
+            <p>{{ average_percentage }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Highest Percentage</h3>
+            <p>{{ highest_percentage }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Lowest Percentage</h3>
+            <p>{{ lowest_percentage }}%</p>
+        </div>
+
+        <div class="card">
+            <h3>Passed</h3>
+            <p>{{ pass_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Failed</h3>
+            <p>{{ fail_count }}</p>
+        </div>
+
+    </div>
+
+    <h2>Student Examination Results</h2>
+
+    {% if history %}
+
+    <table>
+
+        <tr>
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Examination</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Grade</th>
+        </tr>
+
+        {% for item in history %}
+
+        <tr>
+            <td>{{ item.student.name }}</td>
+            <td>{{ item.student.email }}</td>
+            <td>{{ item.exam.title }}</td>
+            <td>{{ item.score }} / {{ item.total_marks }}</td>
+            <td>{{ item.percentage }}%</td>
+            <td>{{ item.grade }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No student results are available yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('teacher_dashboard') }}">
+        Back to Teacher Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
